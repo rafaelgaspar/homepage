@@ -101,7 +101,7 @@ describe("widgets/omada/proxy", () => {
     const sitePath = controllerVer.startsWith("4.") ? "/api/v2/sites/sitekey" : "/cid/api/v2/sites/siteid";
     expect(httpProxy.mock.calls[3][0]).toContain(`${sitePath}/dashboard/overviewDiagram`);
     expect(httpProxy.mock.calls[4][0]).toContain(`${sitePath}/alerts/num`);
-    expect(res.statusCode).toBe(null); // uses res.send directly without setting status
+    expect(res.statusCode).toBe(200); // send() without status() keeps the HTTP default
     expect(res.body).toBe(
       JSON.stringify({
         connectedAp: 2,
